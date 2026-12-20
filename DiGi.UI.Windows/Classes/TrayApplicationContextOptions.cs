@@ -27,5 +27,11 @@ namespace DiGi.UI.Windows.Classes
         /// Gets how often the hover popup text is refreshed while the popup is open. Default 250 ms.
         /// </summary>
         public TimeSpan HoverRefreshInterval { get; init; } = TimeSpan.FromMilliseconds(250);
+
+        /// <summary>
+        /// Gets the name of the single-instance guard; <see langword="null"/> (the default) disables it (D44).
+        /// <para>When set, the constructor takes the mutex <c>Global\&lt;name&gt;-&lt;user SID&gt;</c> before the tray icon exists, so one Windows user runs one tray across all Windows sessions: the first instance listens on the pipe <c>\\.\pipe\&lt;name&gt;-&lt;user SID&gt;</c> and brings its window forward when a second start asks it to, while the second start creates no icon and no window and reports <see cref="TrayApplicationContext{TWindow}.IsSecondaryInstance"/>.</para>
+        /// </summary>
+        public string? SingleInstanceName { get; init; }
     }
 }

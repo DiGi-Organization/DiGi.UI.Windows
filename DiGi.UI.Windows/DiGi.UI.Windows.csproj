@@ -12,4 +12,16 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
 
+	<!-- The single-instance guard logs its refusals at Error through DiGi.Serilog (DiGi-Organization/DiGi.UI.Windows#3). -->
+	<ItemGroup>
+		<Reference Include="DiGi.Serilog">
+			<HintPath>..\..\DiGi.Serilog\bin\DiGi.Serilog.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<!-- The facts of DiGi.UI.Windows.xUnit read the guard's mutex, pipe name, pipe mode and activate count. -->
+	<ItemGroup>
+		<InternalsVisibleTo Include="DiGi.UI.Windows.xUnit" />
+	</ItemGroup>
+
 </Project>
